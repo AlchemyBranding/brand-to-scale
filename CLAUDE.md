@@ -64,14 +64,13 @@ https://player.transistor.fm/episodes/EPISODE_ID?color=FE6D4C
 
 ### YouTube Channel
 ```
-https://www.youtube.com/@alchemybrandingstudio/podcasts
+https://www.youtube.com/@brandtoscalepodcast   (channel ID UCbYUb-_4ZuzWlCLmWrsrTwQ)
 ```
-Latest video is loaded dynamically:
-1. Fetch channel page via allorigins proxy → extract `channelId` (`UC...`)
-2. Fetch YouTube RSS: `https://www.youtube.com/feeds/videos.xml?channel_id=CHANNEL_ID`
-3. Parse XML, extract `<yt:videoId>` (namespace: `http://www.youtube.com/xml/schemas/2015`)
-4. Embed as `https://www.youtube.com/embed/VIDEO_ID`
-5. Fallback: styled click-through card to channel if any step fails
+Episodes moved from the Alchemy channel to the Brand to Scale channel (all 15 public there from 27 Oct 2026; site switched 7 Dec 2026).
+
+The `#watch` embed uses `CONFIG.ytPlaylistId` = `UULFbYUb-_4ZuzWlCLmWrsrTwQ`: the channel's long-form uploads playlist (`UULF` + channel ID without `UC`). It opens on the newest full episode and leaves out Shorts, so it needs no updating when an episode goes out. Embed: `https://www.youtube.com/embed/videoseries?list=UULFbYUb-_4ZuzWlCLmWrsrTwQ`.
+The "Brand to Scale Podcast" playlist (`PLPMu71rQOsCI`) runs oldest first, so it is not used for the embed.
+If the playlist fields are cleared, the older fallback strategies in `loadYouTube()` find the latest video from the channel RSS (`feeds/videos.xml?channel_id=...`), which includes Shorts.
 
 ---
 
@@ -98,7 +97,9 @@ const CONFIG = {
   proxyBase:  'https://api.allorigins.win/get?url=',
   spotifyUrl: '',   // ← UPDATE with actual Spotify show URL
   appleUrl:   '',   // ← UPDATE with actual Apple Podcasts show URL
-  ytChannel:  'https://www.youtube.com/@alchemybrandingstudio/podcasts',
+  ytChannel:      'https://www.youtube.com/@brandtoscalepodcast',
+  ytPlaylistId:   'UULFbYUb-_4ZuzWlCLmWrsrTwQ',  // long-form uploads, newest first
+  ytFirstVideoId: 'BAY7gDztR2U',                 // only checked for presence
 };
 ```
 
@@ -130,7 +131,7 @@ All Spotify/Apple links in the HTML carry `data-platform="spotify"` or `data-pla
 |---|---|---|
 | Spotify show URL | `CONFIG.spotifyUrl` in `<script>` | Add `https://open.spotify.com/show/XXXXXXXXXX` |
 | Apple Podcasts show URL | `CONFIG.appleUrl` in `<script>` | Add `https://podcasts.apple.com/...` |
-| YouTube playlist ID | `CONFIG.ytPlaylistId` in `<script>` | Set to `PLYxVX2SN4SFfN_SNkRRCYJo1T6hYH82JI` ✓ — playlist embed always starts at video 1, no API calls |
+| YouTube playlist ID | `CONFIG.ytPlaylistId` in `<script>` | Set to `UULFbYUb-_4ZuzWlCLmWrsrTwQ` ✓ (Brand to Scale long-form uploads). Nothing to update per episode |
 | OG image | `<head>` | Add `<meta property="og:image" content="...">` once artwork is available |
 | Favicon | `<head>` | Add `<link rel="icon" ...>` |
 
